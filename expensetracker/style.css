@@ -1,0 +1,314 @@
+:root {
+    --primary-color: #6c5ce7;
+    --secondary-color: #a29bfe;
+    --accent-color: #fd79a8;
+    --bg-color: #dfe6e9;
+    --card-bg: rgba(255, 255, 255, 0.75);
+    --text-dark: #2d3436;
+    --text-light: #636e72;
+    --success-color: #2ecc71;
+    --danger-color: #e74c3c;
+    --font-family: 'Outfit', sans-serif;
+    --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    --glass-border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-dark);
+    font-family: var(--font-family);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    /* Changed from center to allow scrolling */
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+    overflow-x: hidden;
+}
+
+/* Background Blobs for specific aesthetic */
+.background-blobs {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.blob {
+    position: absolute;
+    filter: blur(80px);
+    opacity: 0.6;
+    animation: move 10s infinite alternate;
+}
+
+.blob-1 {
+    top: -10%;
+    left: -10%;
+    width: 500px;
+    height: 500px;
+    background: var(--primary-color);
+    border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+}
+
+.blob-2 {
+    bottom: -10%;
+    right: -10%;
+    width: 400px;
+    height: 400px;
+    background: var(--accent-color);
+    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+    animation-duration: 15s;
+}
+
+.blob-3 {
+    top: 40%;
+    left: 30%;
+    width: 300px;
+    height: 300px;
+    background: var(--secondary-color);
+    border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+    animation-duration: 12s;
+}
+
+@keyframes move {
+    from {
+        transform: translate(0, 0) rotate(0deg);
+    }
+
+    to {
+        transform: translate(50px, 50px) rotate(20deg);
+    }
+}
+
+/* Glassmorphism Container */
+.container {
+    background: var(--card-bg);
+    box-shadow: var(--glass-shadow);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-radius: 20px;
+    border: var(--glass-border);
+    padding: 40px;
+    width: 100%;
+    max-width: 500px;
+    margin: 30px auto;
+}
+
+h1 {
+    letter-spacing: 1px;
+    margin: 0 0 20px;
+    text-align: center;
+    font-weight: 600;
+}
+
+h3 {
+    border-bottom: 2px solid rgba(0, 0, 0, 0.05);
+    padding-bottom: 10px;
+    margin: 40px 0 10px;
+    font-weight: 400;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    color: var(--text-light);
+}
+
+h4 {
+    margin: 0;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    color: var(--text-light);
+}
+
+/* Balance & Summary */
+.balance-container {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.balance-container h1 {
+    font-size: 2.5rem;
+    margin: 10px 0;
+    background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.inc-exp-container {
+    background: rgba(255, 255, 255, 0.5);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    margin: 20px 0;
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.inc-exp-container>div {
+    flex: 1;
+    text-align: center;
+}
+
+.inc-exp-container>div:first-of-type {
+    border-right: 1px solid #dedede;
+}
+
+.money {
+    font-size: 1.5rem;
+    letter-spacing: 1px;
+    margin: 5px 0;
+    font-weight: 600;
+}
+
+.money.plus {
+    color: var(--success-color);
+}
+
+.money.minus {
+    color: var(--danger-color);
+}
+
+/* List Items */
+.list {
+    list-style-type: none;
+    padding: 0;
+    margin-bottom: 40px;
+}
+
+.list li {
+    background-color: rgba(255, 255, 255, 0.6);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.02);
+    color: var(--text-dark);
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+    padding: 10px 15px;
+    margin: 10px 0;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(2px);
+}
+
+.list li:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.list li.plus {
+    border-left: 5px solid var(--success-color);
+}
+
+.list li.minus {
+    border-left: 5px solid var(--danger-color);
+}
+
+.delete-btn {
+    cursor: pointer;
+    background-color: var(--danger-color);
+    border: 0;
+    color: #fff;
+    font-size: 20px;
+    line-height: 20px;
+    padding: 2px 5px;
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translate(-100%, -50%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    border-radius: 4px;
+}
+
+.list li:hover .delete-btn {
+    opacity: 1;
+}
+
+/* Monthly Summary */
+.monthly-summary-container {
+    background: rgba(255, 255, 255, 0.4);
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.monthly-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    font-size: 0.9rem;
+}
+
+.monthly-item:last-child {
+    border-bottom: none;
+}
+
+/* Form Controls */
+.filter-container select,
+.form-control input,
+.form-control select {
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    display: block;
+    font-family: inherit;
+    font-size: 16px;
+    padding: 12px;
+    width: 100%;
+    margin-bottom: 10px;
+    background: rgba(255, 255, 255, 0.8);
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.form-control input:focus,
+.filter-container select:focus,
+.form-control select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.1);
+}
+
+.form-control label,
+.filter-container label {
+    display: inline-block;
+    margin: 10px 0 5px;
+    color: var(--text-dark);
+    font-weight: 500;
+}
+
+.btn {
+    cursor: pointer;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    box-shadow: 0 5px 15px rgba(108, 92, 231, 0.4);
+    color: #fff;
+    border: 0;
+    display: block;
+    font-size: 16px;
+    margin: 20px 0 30px;
+    padding: 12px;
+    width: 100%;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+.btn:hover {
+    box-shadow: 0 8px 20px rgba(108, 92, 231, 0.6);
+}
+
+/* Filter */
+.filter-container {
+    margin-bottom: 20px;
+}

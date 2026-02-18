@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Slider</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts for better typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="slider-container">
+        <div class="slider">
+            <div class="slide">
+                <img src="https://picsum.photos/id/1018/800/400" alt="Nature">
+                <div class="caption">Nature</div>
+            </div>
+            <div class="slide">
+                <img src="https://picsum.photos/id/1015/800/400" alt="River">
+                <div class="caption">River</div>
+            </div>
+            <div class="slide">
+                <img src="https://picsum.photos/id/1019/800/400" alt="Ocean">
+                <div class="caption">Ocean</div>
+            </div>
+            <div class="slide">
+                <img src="https://picsum.photos/id/1016/800/400" alt="Canyon">
+                <div class="caption">Canyon</div>
+            </div>
+             <div class="slide">
+                <img src="https://picsum.photos/id/1020/800/400" alt="Mountain">
+                <div class="caption">Mountain</div>
+            </div>
+        </div>
+        
+        <button class="prev-btn" id="prevBtn">&#10094;</button>
+        <button class="next-btn" id="nextBtn">&#10095;</button>
+
+        <div class="dots-container" id="dotsContainer">
+            <!-- Dots will be generated here by JS -->
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

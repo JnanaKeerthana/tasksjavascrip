@@ -1,0 +1,263 @@
+:root {
+    --bg-color: #f4f5f7;
+    --text-primary: #172b4d;
+    --text-secondary: #5e6c84;
+    --column-bg: #ebecf0;
+    --card-bg: #ffffff;
+    --primary-color: #0079bf;
+    --primary-hover: #026aa7;
+    --danger-color: #eb5a46;
+    --success-color: #61bd4f;
+    --shadow-sm: 0 1px 2px rgba(9, 30, 66, 0.25);
+    --shadow-md: 0 4px 8px rgba(9, 30, 66, 0.25);
+    --radius-sm: 3px;
+    --radius-md: 8px;
+    --transition-speed: 0.2s;
+    --font-family: 'Inter', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--bg-color);
+    background-image: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    color: var(--text-primary);
+    line-height: 1.5;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.app-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+    width: 100%;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    padding: 1rem 0;
+}
+
+.app-header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.5px;
+}
+
+.btn {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color var(--transition-speed);
+}
+
+.btn-secondary {
+    background-color: rgba(9, 30, 66, 0.04);
+    color: var(--text-secondary);
+}
+
+.btn-secondary:hover {
+    background-color: rgba(9, 30, 66, 0.08);
+    color: var(--text-primary);
+}
+
+.board {
+    display: flex;
+    gap: 1.5rem;
+    overflow-x: auto;
+    padding-bottom: 1rem; /* For scrollbar space */
+    align-items: flex-start;
+    height: 100%;
+}
+
+.column {
+    background-color: var(--column-bg);
+    border-radius: var(--radius-md);
+    width: 350px;
+    min-width: 300px;
+    display: flex;
+    flex-direction: column;
+    max-height: 100%;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    transition: box-shadow var(--transition-speed);
+}
+
+.column:hover {
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.column-header {
+    padding: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+.column-header h2 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.task-count {
+    background-color: rgba(9, 30, 66, 0.08);
+    color: var(--text-secondary);
+    border-radius: 12px;
+    padding: 2px 8px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.task-list {
+    padding: 0.5rem;
+    flex: 1;
+    overflow-y: auto;
+    min-height: 100px; /* Drop target area */
+    transition: background-color var(--transition-speed);
+}
+
+.task-list.drag-over {
+    background-color: rgba(9, 30, 66, 0.04);
+}
+
+.task-card {
+    background-color: var(--card-bg);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-sm);
+    padding: 0.75rem;
+    margin-bottom: 0.5rem;
+    cursor: grab;
+    transition: transform 0.1s, box-shadow 0.1s;
+    position: relative;
+    user-select: none;
+}
+
+.task-card:hover {
+    background-color: #fafbfc;
+}
+
+.task-card:active {
+    cursor: grabbing;
+}
+
+.task-card.dragging {
+    opacity: 0.5;
+    box-shadow: var(--shadow-md);
+    transform: rotate(2deg);
+}
+
+.task-content {
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    word-wrap: break-word;
+}
+
+.add-task-container {
+    padding: 0.5rem;
+    border-top: 1px solid rgba(0,0,0,0.05);
+}
+
+.add-task-btn {
+    width: 100%;
+    text-align: left;
+    padding: 0.5rem;
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+}
+
+.add-task-btn:hover {
+    background-color: rgba(9, 30, 66, 0.08);
+    color: var(--text-primary);
+}
+
+.task-input-wrapper {
+    background-color: var(--card-bg);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-sm);
+    padding: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+.hidden {
+    display: none;
+}
+
+.task-input {
+    width: 100%;
+    border: none;
+    resize: none;
+    outline: none;
+    font-family: inherit;
+    font-size: 0.95rem;
+    min-height: 60px;
+    margin-bottom: 0.5rem;
+    color: var(--text-primary);
+}
+
+.input-actions {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.confirm-btn {
+    background-color: var(--success-color);
+    color: white;
+    padding: 0.4rem 0.8rem;
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.confirm-btn:hover {
+    background-color: #519839;
+}
+
+.cancel-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-size: 1.2rem;
+    padding: 0 0.5rem;
+}
+
+.cancel-btn:hover {
+    color: var(--text-primary);
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.task-card {
+    animation: fadeIn 0.2s ease-out;
+}

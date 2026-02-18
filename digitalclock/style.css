@@ -1,0 +1,90 @@
+:root {
+    --bg-color: #f0f2f5;
+    --text-color: #333;
+    --clock-bg: #ffffff;
+    --clock-text: #2c3e50;
+    --accent-color: #3498db;
+    --btn-bg: #e0e0e0;
+    --btn-text: #333;
+    --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+body.dark-mode {
+    --bg-color: #1a1a1a;
+    --text-color: #f0f0f0;
+    --clock-bg: #2d2d2d;
+    --clock-text: #00ffcc;
+    --accent-color: #00ffcc;
+    --btn-bg: #333;
+    --btn-text: #f0f0f0;
+    --shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.clock-container {
+    background-color: var(--clock-bg);
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+    text-align: center;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    min-width: 300px;
+}
+
+.controls {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.btn {
+    background-color: var(--btn-bg);
+    color: var(--btn-text);
+    border: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.btn:hover {
+    filter: brightness(0.9);
+}
+
+.clock-display {
+    font-family: 'Orbitron', monospace;
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--clock-text);
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: baseline;
+    gap: 10px;
+}
+
+.ampm {
+    font-size: 1rem;
+    color: var(--accent-color);
+}
+
+.date-display {
+    font-size: 1rem;
+    color: var(--text-color);
+    opacity: 0.8;
+}

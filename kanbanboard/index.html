@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kanban Board</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Assignment+Turned+In&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1>Kanban Board</h1>
+            <div class="controls">
+                <button id="reset-board" class="btn btn-secondary">Reset Board</button>
+            </div>
+        </header>
+        
+        <div class="board">
+            <!-- Todo Column -->
+            <div class="column" id="todo-column" data-status="todo">
+                <div class="column-header">
+                    <h2>To Do</h2>
+                    <span class="task-count">0</span>
+                </div>
+                <div class="task-list" id="todo-list">
+                    <!-- Tasks will be injected here -->
+                </div>
+                <div class="add-task-container">
+                    <button class="add-task-btn" onclick="showInput('todo')">+ Add Task</button>
+                    <div class="task-input-wrapper hidden" id="todo-input-wrapper">
+                        <textarea placeholder="Enter task details..." class="task-input"></textarea>
+                        <div class="input-actions">
+                            <button class="confirm-btn" onclick="addTask('todo')">Add</button>
+                            <button class="cancel-btn" onclick="hideInput('todo')">Cancel</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Doing Column -->
+            <div class="column" id="doing-column" data-status="doing">
+                <div class="column-header">
+                    <h2>Doing</h2>
+                    <span class="task-count">0</span>
+                </div>
+                <div class="task-list" id="doing-list">
+                    <!-- Tasks will be injected here -->
+                </div>
+                <div class="add-task-container">
+                     <button class="add-task-btn" onclick="showInput('doing')">+ Add Task</button>
+                    <div class="task-input-wrapper hidden" id="doing-input-wrapper">
+                        <textarea placeholder="Enter task details..." class="task-input"></textarea>
+                        <div class="input-actions">
+                            <button class="confirm-btn" onclick="addTask('doing')">Add</button>
+                            <button class="cancel-btn" onclick="hideInput('doing')">Cancel</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Done Column -->
+            <div class="column" id="done-column" data-status="done">
+                <div class="column-header">
+                    <h2>Done</h2>
+                    <span class="task-count">0</span>
+                </div>
+                <div class="task-list" id="done-list">
+                    <!-- Tasks will be injected here -->
+                </div>
+                <div class="add-task-container">
+                     <button class="add-task-btn" onclick="showInput('done')">+ Add Task</button>
+                    <div class="task-input-wrapper hidden" id="done-input-wrapper">
+                        <textarea placeholder="Enter task details..." class="task-input"></textarea>
+                        <div class="input-actions">
+                            <button class="confirm-btn" onclick="addTask('done')">Add</button>
+                            <button class="cancel-btn" onclick="hideInput('done')">Cancel</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

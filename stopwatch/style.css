@@ -1,0 +1,121 @@
+:root {
+    --bg-color: #121212;
+    --container-bg: #1e1e1e;
+    --text-color: #ffffff;
+    --accent-color: #bb86fc;
+    --btn-start-bg: #03dac6;
+    --btn-stop-bg: #cf6679;
+    --btn-lap-bg: #3700b3;
+    --btn-reset-bg: #424242;
+    --btn-text: #000000;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Roboto Mono', monospace;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.stopwatch-container {
+    background-color: var(--container-bg);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    text-align: center;
+    width: 350px;
+}
+
+.time-display {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 30px;
+    color: var(--text-color);
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+}
+
+.controls {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 20px;
+}
+
+.btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s, opacity 0.2s;
+    outline: none;
+}
+
+.btn:active {
+    transform: scale(0.95);
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.start {
+    background-color: var(--btn-start-bg);
+    color: var(--btn-text);
+}
+
+.stop {
+    background-color: var(--btn-stop-bg);
+    color: var(--text-color);
+}
+
+.lap {
+    background-color: var(--btn-lap-bg);
+    color: white;
+}
+
+.reset {
+    background-color: var(--btn-reset-bg);
+    color: white;
+}
+
+.laps {
+    list-style: none;
+    padding: 0;
+    margin-top: 20px;
+    max-height: 200px;
+    overflow-y: auto;
+    border-top: 1px solid #333;
+}
+
+.laps li {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #333;
+    font-size: 0.9rem;
+    color: #ccc;
+}
+
+.laps li:last-child {
+    border-bottom: none;
+}
+
+.laps::-webkit-scrollbar {
+    width: 6px;
+}
+
+.laps::-webkit-scrollbar-thumb {
+    background-color: #444;
+    border-radius: 3px;
+}
+
+.laps::-webkit-scrollbar-track {
+    background-color: transparent;
+}

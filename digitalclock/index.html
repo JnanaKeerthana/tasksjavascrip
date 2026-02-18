@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Clock</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="clock-container">
+        <div class="controls">
+            <button id="formatToggle" class="btn" aria-label="Toggle 12/24 hour format">24h</button>
+            <button id="themeToggle" class="btn" aria-label="Toggle Dark Mode">Dark Mode</button>
+        </div>
+        <div class="clock-display">
+            <span id="time">00:00:00</span>
+            <span id="ampm" class="ampm"></span>
+        </div>
+        <div class="date-display" id="date"></div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
